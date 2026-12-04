@@ -189,7 +189,3 @@ National Natural Science Foundation of China, Grant numbers 12172160 and 1247220
 Shenzhen Science and Technology Program, Grant number JCYJ20220818100600002.
 
 <img src="./docs/NSFC_logo.png" width="22%" height="22%">
-
-We acknowledge everyone who has contributed to PERIGEE.
-
-[![PERIGEE contributors](https://contrib.rocks/image?repo=APSIS-ANALYSIS/PERIGEE&max=500)](https://github.com/APSIS-ANALYSIS/PERIGEE/graphs/contributors)
