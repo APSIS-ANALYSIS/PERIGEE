@@ -11,6 +11,7 @@ PERIGEE is a nonlinear dynamic finite element analysis code for multiphysics sim
 - [Typical Workflow](#typical-workflow)
 - [Examples and Tests](#examples-and-tests)
 - [Contributing](#contributing)
+- [Contributors](#contributors)
 - [Simulation Samples](#simulation-samples)
 - [References](#references)
 - [Contact](#contact)
@@ -129,6 +130,12 @@ Contributions are welcome.
 
 - Be respectful and constructive in discussions and code review.
 - Follow the project's [Code of Conduct](CODE_OF_CONDUCT.md) if applicable.
+
+## Contributors
+
+We gratefully acknowledge everyone who has contributed to PERIGEE.
+
+[![PERIGEE contributors](https://contrib.rocks/image?repo=APSIS-ANALYSIS/PERIGEE&max=500)](https://github.com/APSIS-ANALYSIS/PERIGEE/graphs/contributors)
 
 ## Simulation Samples
 
