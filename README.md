@@ -131,12 +131,6 @@ Contributions are welcome.
 - Be respectful and constructive in discussions and code review.
 - Follow the project's [Code of Conduct](CODE_OF_CONDUCT.md) if applicable.
 
-## Contributors
-
-We acknowledge everyone who has contributed to PERIGEE.
-
-[![PERIGEE contributors](https://contrib.rocks/image?repo=APSIS-ANALYSIS/PERIGEE&max=500)](https://github.com/APSIS-ANALYSIS/PERIGEE/graphs/contributors)
-
 ## Simulation Samples
 
 The vortex-induced vibration of an elastic plate with Re $\approx 3 \times 10^4$. The mesh consists of 18 million linear tetrahedral elements for the fluid and 0.7 million elements for the solid. The variational multiscale formulation provides the LES capability for the flow problem, and time integration is based on the generalized-$\alpha$ scheme.
@@ -195,3 +189,7 @@ National Natural Science Foundation of China, Grant numbers 12172160 and 1247220
 Shenzhen Science and Technology Program, Grant number JCYJ20220818100600002.
 
 <img src="./docs/NSFC_logo.png" width="22%" height="22%">
+
+We acknowledge everyone who has contributed to PERIGEE.
+
+[![PERIGEE contributors](https://contrib.rocks/image?repo=APSIS-ANALYSIS/PERIGEE&max=500)](https://github.com/APSIS-ANALYSIS/PERIGEE/graphs/contributors)
