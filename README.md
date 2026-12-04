@@ -133,7 +133,7 @@ Contributions are welcome.
 
 ## Contributors
 
-We gratefully acknowledge everyone who has contributed to PERIGEE.
+We acknowledge everyone who has contributed to PERIGEE.
 
 [![PERIGEE contributors](https://contrib.rocks/image?repo=APSIS-ANALYSIS/PERIGEE&max=500)](https://github.com/APSIS-ANALYSIS/PERIGEE/graphs/contributors)
 
