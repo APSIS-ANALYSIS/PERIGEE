@@ -17,6 +17,7 @@ int main( int argc, char * argv[] )
   
   SYS_T::print_fatal_if( !SYS_T::file_exist( input_yaml_file ), "ERROR: the file %s does not exist on disk.\n", input_yaml_file.c_str() );
 
+  // Get element type from GIO
   YAML::Node config = YAML::LoadFile( input_yaml_file );
 
   const std::string gmshFile = config["gmsh_file"].as<std::string>();
@@ -25,27 +26,22 @@ int main( int argc, char * argv[] )
   SYS_T::print_fatal_if( !SYS_T::file_exist( gmshFile ), "ERROR: the file %s does not exist on disk.\n", gmshFile.c_str() );
 
   static Gmsh_FileIO GIO( gmshFile );
+
   if( isFSI ) GIO.check_FSI_ordering();
 
   GIO.print_info();
 
-  // Nodal boundary conditions (e.g., Dirichlet BCs) in this tool's convention.
   const std::vector<int> nbc_face_id = config["nbc_face_id"].as<std::vector<int>>();
   const std::vector<std::string> nbc_face_name = config["nbc_face_name"].as<std::vector<std::string>>();
   const std::vector<int> nbc_vol_id = config["nbc_vol_id"].as<std::vector<int>>();
   const std::vector<std::string> nbc_face_file_name = config["nbc_face_file_name"].as<std::vector<std::string>>();
-  // Legacy key: controls face-to-element mapping, not the output format.
   const std::vector<bool> nbc_isXML = config["nbc_isXML"].as<std::vector<bool>>();
-  // For periodic slave surfaces, write the corresponding master node IDs
-  // as MasterNodeID in the output mesh.
   const std::vector<bool> nbc_isSlave = config["nbc_isSlave"].as<std::vector<bool>>();
 
-  // Element-based boundary conditions (e.g., Neumann BCs).
   const std::vector<int> ebc_face_id = config["ebc_face_id"].as<std::vector<int>>();
   const std::vector<std::string> ebc_face_name = config["ebc_face_name"].as<std::vector<std::string>>();
   const std::vector<int> ebc_vol_id = config["ebc_vol_id"].as<std::vector<int>>();
   const std::vector<std::string> ebc_face_file_name = config["ebc_face_file_name"].as<std::vector<std::string>>();
-  // Legacy key: controls face-to-element mapping, not the output format.
   const std::vector<bool> ebc_isXML = config["ebc_isXML"].as<std::vector<bool>>();
 
   const int eleType = GIO.get_eleType(0);

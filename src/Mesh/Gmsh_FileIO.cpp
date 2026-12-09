@@ -4,9 +4,6 @@
 #include "Tet_Tools.hpp"
 #include "HDF5_Group.hpp"
 
-// Read an ASCII MSH 2.2 or 4.1 mesh and any periodic node mappings.
-// Group physical-domain metadata by dimension and compute element offsets
-// for numbering elements consecutively across physical domains.
 Gmsh_FileIO::Gmsh_FileIO( const std::string &in_file_name )
 : filename( in_file_name ), elem_nlocbas{{ 0, 2, 3, 4, 4, 8, 6, 5, 3, 6, 9,
     10, 27, 18, 14, 1, 8, 20, 15, 13, 9, 10, 12, 15, 15, 21, 
@@ -14,11 +11,12 @@ Gmsh_FileIO::Gmsh_FileIO( const std::string &in_file_name )
 {
   // Setup the file instream
   std::ifstream infile( filename.c_str(), std::ifstream::in );
+
   std::istringstream sstrm;
   std::string sline;
 
   // First four lines are Gmsh default file format 
-  getline(infile, sline);
+  getline(infile, sline); 
   SYS_T::print_fatal_if(sline.compare("$MeshFormat") != 0, 
       "Error: .msh format first line should be $MeshFormat. \n");
 
@@ -83,8 +81,6 @@ Gmsh_FileIO::Gmsh_FileIO( const std::string &in_file_name )
   for(int ii=0; ii<num_phy_domain_3d; ++ii)
     phy_3d_nElem[ ii ] = phy_domain_nElem[ phy_3d_index[ii] ];
 
-  // Each 3D physical domain starts after all elements in preceding 3D
-  // physical domains, giving a global element offset (exclusive prefix sum).
   phy_3d_start_index.clear();
   if(num_phy_domain_3d > 0)
   {
@@ -239,7 +235,7 @@ void Gmsh_FileIO::write_interior_vtp( const std::string &vtp_filename,
     sur_pt[ii*3+2] = node[bcpt[ii]*3+2] ;
   }
 
-  // Convert global node IDs to surface-local indices in bcpt for the IEN.
+  // generate the local surface IEN array
   std::vector<int> sur_ien {};
   for(int ee=0; ee<bcnumcl; ++ee)
   {
@@ -421,7 +417,6 @@ void Gmsh_FileIO::write_vtp( const std::string &vtp_filename,
   const int nlocbas_2d {ele_nlocbas[phy_index_sur]};
   const int nlocbas_3d {ele_nlocbas[phy_index_vol]};
 
-  // Surface connectivity has nlocbas_2d node IDs per surface element.
   const int bcnumcl = phy_2d_nElem[index_sur];
   SYS_T::print_fatal_if( VEC_T::get_size(sur_ien_global) != nlocbas_2d * bcnumcl,
       "Error: Gmsh_FileIO::write_vtp, sur IEN size wrong. \n" );
@@ -465,7 +460,7 @@ void Gmsh_FileIO::write_vtp( const std::string &vtp_filename,
     sur_pt[ii*3+2] = node[bcpt[ii]*3+2] ;
   }
 
-  // Convert global node IDs to surface-local indices in bcpt for the IEN.
+  // generate the local triangle or quadrilateral IEN array
   std::vector<int> sur_ien {};
   for(int ee=0; ee<bcnumcl; ++ee)
   {
@@ -474,8 +469,10 @@ void Gmsh_FileIO::write_vtp( const std::string &vtp_filename,
   }
   std::cout<<"      " << ele_2d <<" IEN generated. \n";
 
-  // Boundary integrals need the adjacent volume element for each face.
-  // Leave the mapping at -1 when only boundary node IDs are required.
+  // determine the face-to-element mapping, if we demand it (
+  // meaning this face needs boundary integral); otherwise, set
+  // the face2elem as -1, since we will only need the nodal indices
+  // for Dirichlet type face.
   std::vector<int> face2elem( bcnumcl, -1 );
   if( isf2e )
   {
@@ -484,9 +481,7 @@ void Gmsh_FileIO::write_vtp( const std::string &vtp_filename,
     for(int ii=0; ii<num_node; ++ii) bcmap[ii] = 0;
     for(int ii=0; ii<bcnumpt; ++ii) bcmap[bcpt[ii]] = 1;
 
-    // Collect candidate volume elements containing at least nlocbas_2d
-    // boundary nodes. The subsequent search checks whether each candidate
-    // contains all global node IDs of the specific surface element.
+    // use the bcmap to obtain the vol element that has its face on this surface
     std::vector<int> gelem {};
 
     for( int ee=0; ee<numcel; ++ee )
@@ -504,7 +499,6 @@ void Gmsh_FileIO::write_vtp( const std::string &vtp_filename,
     PERIGEE_OMP_PARALLEL_FOR
     for(int ff=0; ff<bcnumcl; ++ff)
     {
-      // Extract the global node IDs of the current surface element.
       std::vector<int> snode( nlocbas_2d, -1);
       for (int ii{0}; ii < nlocbas_2d; ++ii)
         snode[ii] = sur_ien_global[nlocbas_2d * ff + ii];
@@ -886,7 +880,6 @@ void Gmsh_FileIO::write_sur_h5( int index_2d,
     // Hence, we only need to treat all elements as if they are linear
     // line/triangle/quadrilateral elements. Once the end points match with
     // the vertices, the edge is on the surface boundary.
-
     std::vector<int> face2elem(num_1d_cell, -1);
     for(int ff=0; ff<num_1d_cell; ++ff)
     {
