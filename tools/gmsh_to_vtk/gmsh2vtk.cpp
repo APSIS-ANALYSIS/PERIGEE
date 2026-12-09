@@ -25,7 +25,7 @@ int main( int argc, char * argv[] )
 
   SYS_T::print_fatal_if( !SYS_T::file_exist( gmshFile ), "ERROR: the file %s does not exist on disk.\n", gmshFile.c_str() );
 
-  static Gmsh_FileIO GIO( gmshFile );
+  Gmsh_FileIO GIO( gmshFile );
 
   if( isFSI ) GIO.check_FSI_ordering();
 
