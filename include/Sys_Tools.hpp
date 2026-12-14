@@ -5,6 +5,8 @@
 // ----------------------------------------------------------------------------
 // The SYS_T namespace contains a suite of tools at the system level.
 // ============================================================================
+#include <cstdarg>
+#include <cstdio>
 #include <cstdlib>
 #include <iostream>
 #include <fstream>
@@ -191,87 +193,54 @@ namespace SYS_T
   inline void cmdPrint(const char * dataname, const std::string &datavalue)
   {std::ostringstream ss; ss<<dataname<<" "<<datavalue<<"\n"; PetscPrintf(PETSC_COMM_WORLD, "%s", ss.str().c_str());}
 
-  // 3. Print fatal error message and terminate the MPI process
-  inline void print_fatal( const char output[], ... )
-  { 
-    int mpi_flag {-1};
-    MPI_Initialized(&mpi_flag);
-    if (mpi_flag)
+  // Helpers shared by the fatal error functions.
+  inline MPI_Comm vprint_fatal( const char output[], va_list args )
+  {
+    int initialized {0}, finalized {0};
+    MPI_Initialized(&initialized);
+    if( initialized ) MPI_Finalized(&finalized);
+
+    MPI_Comm comm = MPI_COMM_NULL;
+    if( initialized && !finalized )
     {
-      if( !get_MPI_rank() )
-      {
-        va_list Argp;
-        va_start(Argp, output);
-        (*PetscVFPrintf)(PETSC_STDOUT,output,Argp);
-        va_end(Argp);
-      }
-      MPI_Barrier(PETSC_COMM_WORLD);
-      MPI_Abort(PETSC_COMM_WORLD, 1);
+      comm = PETSC_COMM_WORLD != MPI_COMM_NULL ? PETSC_COMM_WORLD : MPI_COMM_WORLD;
+      int rank;
+      MPI_Comm_rank(comm, &rank);
+      std::fprintf(stderr, "[Rank %d] FATAL: ", rank);
     }
     else
-    {
-#ifdef _OPENMP
-      if( !omp_get_thread_num() )
-      {
-        va_list Argp;
-        va_start(Argp, output);
-        vfprintf (stderr, output, Argp);
-        va_end(Argp);
+      std::fprintf(stderr, "FATAL: ");
 
-        exit( EXIT_FAILURE );
-      }
-      else exit( EXIT_FAILURE );
-#else
-      va_list Argp;
-      va_start(Argp, output);
-      vfprintf (stderr, output, Argp);
-      va_end(Argp);
+    std::vfprintf(stderr, output, args);
+    std::fflush(stderr);
+    return comm;
+  }
 
-      exit( EXIT_FAILURE );
-#endif
-    }
+  [[noreturn]] inline void abort_fatal( MPI_Comm comm )
+  {
+    if( comm != MPI_COMM_NULL ) MPI_Abort(comm, EXIT_FAILURE);
+    std::exit(EXIT_FAILURE);
+  }
+
+  // 3. Print fatal error message and terminate without a collective.
+  [[noreturn]] inline void print_fatal( const char output[], ... )
+  {
+    va_list args;
+    va_start(args, output);
+    const MPI_Comm comm = vprint_fatal(output, args);
+    va_end(args);
+    abort_fatal(comm);
   }
 
   inline void print_fatal_if( bool a, const char output[], ... )
   {
     if( a )
     {
-      int mpi_flag {-1};
-      MPI_Initialized(&mpi_flag);
-      if (mpi_flag)
-      {
-        if( !get_MPI_rank() )
-        {
-          va_list Argp;
-          va_start(Argp, output);
-          (*PetscVFPrintf)(PETSC_STDOUT,output,Argp);
-          va_end(Argp);
-        }
-        MPI_Barrier(PETSC_COMM_WORLD);
-        MPI_Abort(PETSC_COMM_WORLD, 1);
-      }
-      else
-      {
-#ifdef _OPENMP
-        if( !omp_get_thread_num() )
-        {
-          va_list Argp;
-          va_start(Argp, output);
-          vfprintf (stderr, output, Argp);
-          va_end(Argp);
-
-          exit( EXIT_FAILURE );
-        }
-        else exit( EXIT_FAILURE );
-#else
-        va_list Argp;
-        va_start(Argp, output);
-        vfprintf (stderr, output, Argp);
-        va_end(Argp);
-
-        exit( EXIT_FAILURE );
-#endif
-      }      
+      va_list args;
+      va_start(args, output);
+      const MPI_Comm comm = vprint_fatal(output, args);
+      va_end(args);
+      abort_fatal(comm);
     }
   }
 
@@ -279,42 +248,11 @@ namespace SYS_T
   {
     if( !a )
     {
-      int mpi_flag {-1};
-      MPI_Initialized(&mpi_flag);
-      if (mpi_flag)
-      {
-        if( !get_MPI_rank() )
-        {
-          va_list Argp;
-          va_start(Argp, output);
-          (*PetscVFPrintf)(PETSC_STDOUT,output,Argp);
-          va_end(Argp);
-        }
-        MPI_Barrier(PETSC_COMM_WORLD);
-        MPI_Abort(PETSC_COMM_WORLD, 1);
-      }
-      else
-      {
-#ifdef _OPENMP
-        if( !omp_get_thread_num() )
-        {
-          va_list Argp;
-          va_start(Argp, output);
-          vfprintf (stderr, output, Argp);
-          va_end(Argp);
-
-          exit( EXIT_FAILURE );
-        }
-        else exit( EXIT_FAILURE );
-#else
-        va_list Argp;
-        va_start(Argp, output);
-        vfprintf (stderr, output, Argp);
-        va_end(Argp);
-
-        exit( EXIT_FAILURE );
-#endif
-      }      
+      va_list args;
+      va_start(args, output);
+      const MPI_Comm comm = vprint_fatal(output, args);
+      va_end(args);
+      abort_fatal(comm);
     }
   }
 
