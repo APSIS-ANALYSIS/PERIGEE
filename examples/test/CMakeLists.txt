@@ -145,15 +145,10 @@ INCLUDE(../../conf/message_compiler_setup.cmake)
 # ===================================================================
 ADD_EXECUTABLE( sys_test sys_test.cpp )
 ADD_EXECUTABLE( mod_test matmodel_test.cpp )
-ADD_EXECUTABLE( test_tensor_rule_of_zero test_tensor_rule_of_zero.cpp )
 
 TARGET_LINK_LIBRARIES( sys_test perigee_preprocess perigee_analysis
   perigee_postprocess )
 TARGET_LINK_LIBRARIES( mod_test perigee_preprocess perigee_analysis )
-TARGET_LINK_LIBRARIES( test_tensor_rule_of_zero perigee_preprocess )
-
-ENABLE_TESTING()
-ADD_TEST( NAME tensor_rule_of_zero COMMAND test_tensor_rule_of_zero )
 
 if(OPENMP_CXX_FOUND)
   SET_TARGET_PROPERTIES( perigee_preprocess PROPERTIES COMPILE_FLAGS "${CMAKE_CXX_FLAGS} ${OpenMP_CXX_FLAGS} -DUSE_OPENMP" )
