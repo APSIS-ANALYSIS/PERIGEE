@@ -2,13 +2,6 @@
 
 constexpr std::array<int, 9> SymmTensor2_3D::VoigtMap;
 
-SymmTensor2_3D& SymmTensor2_3D::operator= (const SymmTensor2_3D &source)
-{
-  if (this != &source) mat = source.mat; // use std::array assignment operator
-  
-  return *this;
-}
-
 SymmTensor2_3D operator+( const SymmTensor2_3D &left, const SymmTensor2_3D &right )
 {
   return SymmTensor2_3D( left.mat[0] + right.mat[0], left.mat[1] + right.mat[1], 

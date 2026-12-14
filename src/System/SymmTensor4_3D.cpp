@@ -46,13 +46,6 @@ bool SymmTensor4_3D::is_identical(const SymmTensor4_3D &source, const double &to
   return true;
 }
 
-SymmTensor4_3D& SymmTensor4_3D::operator= (const SymmTensor4_3D &source)
-{
-  if(this != &source) ten = source.ten;
-
-  return *this;
-}
-
 void SymmTensor4_3D::print(std::ostream& os, const std::string& delimiter) const
 {
   os<<"SymmTensor4_3D: \n";
