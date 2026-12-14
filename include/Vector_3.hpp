@@ -25,17 +25,10 @@ class Vector_3
     // Default constructor generates a zero vector
     constexpr Vector_3() : vec{{ 0.0, 0.0, 0.0}} {}
 
-    constexpr Vector_3( const Vector_3 &source ) noexcept : vec(source.vec) {}
-
     constexpr Vector_3( double v0, double v1, double v2 ) 
       : vec{{ v0, v1, v2 }} {}
 
     constexpr Vector_3( const std::array<double,3> input ) noexcept : vec(input) {}
-
-    ~Vector_3() = default;
-
-    // Assignment operator
-    Vector_3& operator= (const Vector_3 &source) noexcept;
 
     // Parenthesis operator gives access to components
     inline double& operator()(int index) noexcept {return vec[index];}

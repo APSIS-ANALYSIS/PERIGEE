@@ -1,12 +1,5 @@
 #include "Vector_3.hpp"
 
-Vector_3& Vector_3::operator= (const Vector_3 &source) noexcept
-{
-  if(this != &source) vec = source.vec;
-
-  return *this;
-}
-
 Vector_3 operator+( const Vector_3 &left, const Vector_3 &right ) noexcept
 {
   return Vector_3( left.vec[0] + right.vec[0], left.vec[1] + right.vec[1], left.vec[2] + right.vec[2] );

@@ -26,9 +26,6 @@ class Tensor2_3D
     // Constructor (default an identity 3-by-3 matrix)
     constexpr Tensor2_3D() : mat{{1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0}} {}
 
-    // Copy constructor
-    Tensor2_3D( const Tensor2_3D &source ) : mat(source.mat) {}
-
     // Explicit Defintion of all 9 entries
     constexpr Tensor2_3D( const double &a11, const double &a12, const double &a13,
         const double &a21, const double &a22, const double &a23,
@@ -40,12 +37,6 @@ class Tensor2_3D
       : mat{{ vec1(0), vec2(0), vec3(0), vec1(1), vec2(1), vec3(1),
         vec1(2), vec2(2), vec3(2) }} {}
     
-    // Destructor
-    ~Tensor2_3D() = default;
-
-    // Assignment operator
-    Tensor2_3D& operator= (const Tensor2_3D &source);
-
     // Parenthesis operator. It allows accessing and assigning the matrix entries.
     inline double& operator()(const int &index) {return mat[index];}
 

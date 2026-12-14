@@ -54,17 +54,10 @@ class SymmTensor4_3D
       ten = {{ 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.5, 0.0, 0.5 }};
     }
 
-    SymmTensor4_3D( const SymmTensor4_3D &source ) : ten(source.ten) {}
-
     SymmTensor4_3D( const std::array<double,21> &source ) : ten(source) {}
-
-    ~SymmTensor4_3D() = default;
 
     // Convert the symmetric tensor to a full tensor
     Tensor4_3D full() const;
-
-    // Assignment operator
-    SymmTensor4_3D& operator= (const SymmTensor4_3D &source);
 
     // Convert to STL container
     inline std::vector<double> to_std_vector() const

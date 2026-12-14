@@ -32,16 +32,7 @@ class Tensor4_3D
     // ------------------------------------------------------------------------
     Tensor4_3D() { gen_id(); }
 
-    // Copy constructor
-    Tensor4_3D( const Tensor4_3D &source ) : ten(source.ten) {}
-
     Tensor4_3D( const std::array<double, 81> &source ) : ten(source) {}
-
-    // Destructor
-    ~Tensor4_3D() = default;
-   
-    // Assignment operator
-    Tensor4_3D& operator= (const Tensor4_3D &source);
 
     // Parenthesis operator: access through single index with 0 <= index < 81
     inline double& operator()(const int &index) {return ten[index];}

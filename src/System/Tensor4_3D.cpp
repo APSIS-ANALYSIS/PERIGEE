@@ -7,13 +7,6 @@ bool Tensor4_3D::is_identical(const Tensor4_3D &source, const double &tol) const
   return true;
 }
 
-Tensor4_3D& Tensor4_3D::operator= (const Tensor4_3D &source)
-{
-  if(this != &source) ten = source.ten;
-
-  return *this;
-}
-
 void Tensor4_3D::print(std::ostream &os, const std::string &delimiter) const
 {
   os<<"Tensor4_3D: \n";
