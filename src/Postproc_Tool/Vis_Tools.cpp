@@ -2,8 +2,7 @@
 
 void VIS_T::writeVisFile( vtkUnstructuredGrid * gridData,
     const std::string &outputBName, const std::string &pre_pvtuname,
-    const int &rank, const int &size, 
-    const double &sol_time, const bool &isXML )
+    int rank, int size, double sol_time, bool isXML )
 {
   // write vtk/vtu files
   SYS_T::commPrint("-- Write vtu files.\n");
@@ -21,7 +20,7 @@ void VIS_T::writeVisFile( vtkUnstructuredGrid * gridData,
 }
 
 void VIS_T::writeGridObject( vtkUnstructuredGrid * gridData,
-    const std::string &baseName, const int &rank, const bool &isXML )
+    const std::string &baseName, int rank, bool isXML )
 {
   std::string fName( baseName );
   fName.append("_p");
@@ -76,8 +75,7 @@ void VIS_T::writeGridObject( vtkUnstructuredGrid * gridData,
 }
 
 void VIS_T::writepvtuFile( vtkUnstructuredGrid * gridData,
-    const std::string &baseName, const int &rank, const int &size,
-    const bool &isXML)
+    const std::string &baseName, int rank, int size, bool isXML )
 {
   if( isXML && rank == 0 && size > 1 )
   {
@@ -199,8 +197,8 @@ void VIS_T::writepvdFile_Init( const std::string &pvdFName )
 }
 
 void VIS_T::writepvdFile( const std::string &baseName,
-    const std::string &pre_pvtuname, const int &rank, const int &size,
-    const double &sol_time, const bool &isXML )
+    const std::string &pre_pvtuname,
+    int rank, int size, double sol_time, bool isXML )
 {
   if( rank == 0 && isXML == true )
   {
@@ -253,7 +251,7 @@ void VIS_T::writepvdFile( const std::string &baseName,
   }
 }
 
-void VIS_T::setHexelem( const int &ptoffset, vtkUnstructuredGrid * gridData )
+void VIS_T::setHexelem( int ptoffset, vtkUnstructuredGrid * gridData )
 {
   vtkCell * cell = vtkHexahedron::New();
 
@@ -271,10 +269,9 @@ void VIS_T::setHexelem( const int &ptoffset, vtkUnstructuredGrid * gridData )
   
 }
 
-void VIS_T::setHexelem( const int &ptid0, const int &ptid1,
-      const int &ptid2, const int &ptid3, const int &ptid4,
-      const int &ptid5, const int &ptid6, const int &ptid7,
-      vtkUnstructuredGrid * gridData )
+void VIS_T::setHexelem( int ptid0, int ptid1, int ptid2, int ptid3,
+    int ptid4, int ptid5, int ptid6, int ptid7,
+    vtkUnstructuredGrid * gridData )
 {
   vtkCell * cell = vtkHexahedron::New();
   
@@ -291,7 +288,7 @@ void VIS_T::setHexelem( const int &ptid0, const int &ptid1,
   cell->Delete();
 }
 
-void VIS_T::setTriQuadHexelem( const int &ptoffset, vtkUnstructuredGrid * gridData )
+void VIS_T::setTriQuadHexelem( int ptoffset, vtkUnstructuredGrid * gridData )
 {
   vtkCell * cell = vtkTriQuadraticHexahedron::New();
   
@@ -327,16 +324,13 @@ void VIS_T::setTriQuadHexelem( const int &ptoffset, vtkUnstructuredGrid * gridDa
   cell->Delete();
 }
 
-void VIS_T::setTriQuadHexelem( const int &ptid0, const int &ptid1,
-      const int &ptid2, const int &ptid3, const int &ptid4,
-      const int &ptid5, const int &ptid6, const int &ptid7,
-      const int &ptid8, const int &ptid9, const int &ptid10,
-      const int &ptid11, const int &ptid12, const int &ptid13,
-      const int &ptid14, const int &ptid15, const int &ptid16,
-      const int &ptid17, const int &ptid18, const int &ptid19,
-      const int &ptid20, const int &ptid21, const int &ptid22,
-      const int &ptid23, const int &ptid24, const int &ptid25,
-      const int &ptid26, vtkUnstructuredGrid * gridData )
+void VIS_T::setTriQuadHexelem( int ptid0, int ptid1, int ptid2, int ptid3,
+    int ptid4, int ptid5, int ptid6, int ptid7,
+    int ptid8, int ptid9, int ptid10, int ptid11,
+    int ptid12, int ptid13, int ptid14, int ptid15,
+    int ptid16, int ptid17, int ptid18, int ptid19,
+    int ptid20, int ptid21, int ptid22, int ptid23,
+    int ptid24, int ptid25, int ptid26, vtkUnstructuredGrid * gridData )
 {
   vtkCell * cell = vtkTriQuadraticHexahedron::New();
   
@@ -372,7 +366,7 @@ void VIS_T::setTriQuadHexelem( const int &ptid0, const int &ptid1,
   cell->Delete();
 }
 
-void VIS_T::setTetraelem( const int &ptoffset, vtkUnstructuredGrid * gridData )
+void VIS_T::setTetraelem( int ptoffset, vtkUnstructuredGrid * gridData )
 {
   vtkCell * cell = vtkTetra::New();
 
@@ -385,8 +379,8 @@ void VIS_T::setTetraelem( const int &ptoffset, vtkUnstructuredGrid * gridData )
   cell->Delete();
 }
 
-void VIS_T::setTetraelem( const int &ptid0, const int &ptid1,
-    const int &ptid2, const int &ptid3, vtkUnstructuredGrid * gridData )
+void VIS_T::setTetraelem( int ptid0, int ptid1, int ptid2, int ptid3,
+    vtkUnstructuredGrid * gridData )
 {
   vtkCell * cell = vtkTetra::New();
 
@@ -399,7 +393,7 @@ void VIS_T::setTetraelem( const int &ptid0, const int &ptid1,
   cell->Delete();
 }
 
-void VIS_T::setQuadTetraelem( const int &ptoffset, vtkUnstructuredGrid * gridData )
+void VIS_T::setQuadTetraelem( int ptoffset, vtkUnstructuredGrid * gridData )
 {
   vtkCell * cell = vtkQuadraticTetra::New();
 
@@ -418,10 +412,9 @@ void VIS_T::setQuadTetraelem( const int &ptoffset, vtkUnstructuredGrid * gridDat
   cell->Delete();
 }
 
-void VIS_T::setQuadTetraelem( const int &ptid0, const int &ptid1,
-    const int &ptid2, const int &ptid3, const int &ptid4, const int &ptid5, 
-    const int &ptid6, const int &ptid7, const int &ptid8, const int &ptid9, 
-    vtkUnstructuredGrid * gridData )
+void VIS_T::setQuadTetraelem( int ptid0, int ptid1, int ptid2, int ptid3,
+    int ptid4, int ptid5, int ptid6, int ptid7,
+    int ptid8, int ptid9, vtkUnstructuredGrid * gridData )
 {
   vtkCell * cell = vtkQuadraticTetra::New();
   

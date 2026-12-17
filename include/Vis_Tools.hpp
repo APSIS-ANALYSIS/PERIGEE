@@ -50,7 +50,7 @@ namespace VIS_T
   //   If ixXML flag is false, this function will write vtk file.
   // ----------------------------------------------------------------
   void writeGridObject( vtkUnstructuredGrid * gridData,
-      const std::string &baseName, const int &rank, const bool &isXML );
+      const std::string &baseName, int rank, bool isXML );
   
   // ----------------------------------------------------------------
   // ! writepvtuFile : write the pvtu file that organize all vtu files
@@ -59,8 +59,7 @@ namespace VIS_T
   //   The pvtu file will be written by the proc 0.
   // ----------------------------------------------------------------
   void writepvtuFile( vtkUnstructuredGrid * gridData,
-      const std::string &baseName, const int &rank, const int &size,
-      const bool &isXML);
+      const std::string &baseName, int rank, int size, bool isXML );
 
   // ----------------------------------------------------------------
   // ! writepvdFile_Init : write the top lines of pvd file.
@@ -78,8 +77,8 @@ namespace VIS_T
   //   not have to be greater than 1).
   // ----------------------------------------------------------------
   void writepvdFile( const std::string &baseName,
-      const std::string &pre_pvtuname, const int &rank, const int &size,
-      const double &sol_time, const bool &isXML );
+      const std::string &pre_pvtuname,
+      int rank, int size, double sol_time, bool isXML );
 
   // ----------------------------------------------------------------
   // ! writeVisFile : Given the vtkUnstructuredGrid data is completed,
@@ -98,8 +97,7 @@ namespace VIS_T
   // ----------------------------------------------------------------
   void writeVisFile( vtkUnstructuredGrid * gridData, 
       const std::string &baseName, const std::string &pre_pvtuname,
-      const int &rank, const int &size, 
-      const double &sol_time, const bool &isXML );
+      int rank, int size, double sol_time, bool isXML );
 
 
   // ================================================================
@@ -115,15 +113,14 @@ namespace VIS_T
   //   with any adjacent element. Visualization with this is like plotting
   //   on discontinuous element, which could be heavy for memory.
   // ----------------------------------------------------------------
-  void setHexelem( const int &ptoffset, vtkUnstructuredGrid * gridData );
+  void setHexelem( int ptoffset, vtkUnstructuredGrid * gridData );
 
   // ----------------------------------------------------------------
   // ! setHexelem: build Hexahedron element connectivity using the
   //   specified point index.
   // ----------------------------------------------------------------
-  void setHexelem( const int &ptid0, const int &ptid1,
-      const int &ptid2, const int &ptid3, const int &ptid4,
-      const int &ptid5, const int &ptid6, const int &ptid7,
+  void setHexelem( int ptid0, int ptid1, int ptid2, int ptid3,
+      int ptid4, int ptid5, int ptid6, int ptid7,
       vtkUnstructuredGrid * gridData );
 
   // ----------------------------------------------------------------
@@ -135,22 +132,19 @@ namespace VIS_T
   //   with any adjacent element. Visualization with this is like plotting
   //   on discontinuous element, which could be heavy for memory.
   // ----------------------------------------------------------------
-  void setTriQuadHexelem( const int &ptoffset, vtkUnstructuredGrid * gridData );
+  void setTriQuadHexelem( int ptoffset, vtkUnstructuredGrid * gridData );
 
   // ----------------------------------------------------------------
   // ! setTriQuadHexelem: build triquadratic Hex element connectivity
   //   using the specified point index.
   // ----------------------------------------------------------------
-  void setTriQuadHexelem( const int &ptid0, const int &ptid1,
-      const int &ptid2, const int &ptid3, const int &ptid4,
-      const int &ptid5, const int &ptid6, const int &ptid7,
-      const int &ptid8, const int &ptid9, const int &ptid10,
-      const int &ptid11, const int &ptid12, const int &ptid13,
-      const int &ptid14, const int &ptid15, const int &ptid16,
-      const int &ptid17, const int &ptid18, const int &ptid19,
-      const int &ptid20, const int &ptid21, const int &ptid22,
-      const int &ptid23, const int &ptid24, const int &ptid25,
-      const int &ptid26, vtkUnstructuredGrid * gridData );
+  void setTriQuadHexelem( int ptid0, int ptid1, int ptid2, int ptid3,
+      int ptid4, int ptid5, int ptid6, int ptid7,
+      int ptid8, int ptid9, int ptid10, int ptid11,
+      int ptid12, int ptid13, int ptid14, int ptid15,
+      int ptid16, int ptid17, int ptid18, int ptid19,
+      int ptid20, int ptid21, int ptid22, int ptid23,
+      int ptid24, int ptid25, int ptid26, vtkUnstructuredGrid * gridData );
  
   // ----------------------------------------------------------------
   // ! setTetraelem: build Tetra element connectivity with vtkPoints
@@ -161,14 +155,14 @@ namespace VIS_T
   //   with any adjacent element. Visualization with this is like plotting
   //   on discontinuous element, which could be heavy for memory.
   // ----------------------------------------------------------------
-  void setTetraelem( const int &ptoffset, vtkUnstructuredGrid * gridData );
+  void setTetraelem( int ptoffset, vtkUnstructuredGrid * gridData );
 
   // ----------------------------------------------------------------
   // ! setTetraelem: build Tetra element connectivity using the specified
   //   point index.
   // ----------------------------------------------------------------
-  void setTetraelem( const int &ptid0, const int &ptid1, const int &ptid2,
-      const int &ptid3, vtkUnstructuredGrid * gridData );
+  void setTetraelem( int ptid0, int ptid1, int ptid2, int ptid3,
+      vtkUnstructuredGrid * gridData );
 
   // ----------------------------------------------------------------
   // ! setQuadTetraelem: build quadratic Tetra element connectivity
@@ -179,17 +173,15 @@ namespace VIS_T
   //   with any adjacent element. Visualization with this is like plotting
   //   on discontinuous element, which could be heavy for memory.
   // ----------------------------------------------------------------
-  void setQuadTetraelem( const int &ptoffset, vtkUnstructuredGrid * gridData );
+  void setQuadTetraelem( int ptoffset, vtkUnstructuredGrid * gridData );
 
   // ----------------------------------------------------------------
   // ! setQuadTetraelem: build quadratic Tetra element connectivity 
   //   using the specified point index.
   // ----------------------------------------------------------------
-  void setQuadTetraelem( const int &ptid0, const int &ptid1,
-      const int &ptid2, const int &ptid3, const int &ptid4,
-      const int &ptid5, const int &ptid6, const int &ptid7,
-      const int &ptid8, const int &ptid9,
-      vtkUnstructuredGrid * gridData );
+  void setQuadTetraelem( int ptid0, int ptid1, int ptid2, int ptid3,
+      int ptid4, int ptid5, int ptid6, int ptid7,
+      int ptid8, int ptid9, vtkUnstructuredGrid * gridData );
 
   // ================================================================
   // The 3rd set of tools contain
