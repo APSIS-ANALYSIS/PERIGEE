@@ -58,14 +58,15 @@ int main( int argc, char * argv[] )
   SYS_T::print_fatal_if( VEC_T::get_size(dir_list) != dofMat, "Error: the dof of Dirichlet BCs(%d) does not equals the dof of the matrix problem(%d) \n", dir_list.size(), dofMat);
 
   // Check if the geometry file(s) of Dirichlet BC(s) exists
-  for(int ii = 0; ii < dofMat; ++ii)
+  for( const auto &files : dir_list )
   {
-    for(int jj = 0; jj < VEC_T::get_size(dir_list[ii]); ++jj)
-      SYS_T::file_check( dir_list[ii][jj] );
+    for( const auto &file : files )
+      SYS_T::file_check( file );
   }
 
   // Check if the geometry file(s) of Neumann BC(s) exists
-  for(int jj = 0; jj < VEC_T::get_size(neu_list); ++jj) SYS_T::file_check( neu_list[jj] );
+  for( const auto &file : neu_list )
+    SYS_T::file_check( file );
   
   // Print the command line arguments
   std::cout << "======== Command Line Arguments  ========" << std::endl;
@@ -84,13 +85,13 @@ int main( int argc, char * argv[] )
   for(int ii = 0; ii < VEC_T::get_size(dir_list); ++ii)
   {
     std::cout << "  DOF " << ii << ":" << std::endl;
-    for(int jj = 0; jj < VEC_T::get_size(dir_list[ii]); ++jj)
-      std::cout << "    " << dir_list[ii][jj] << std::endl;
+    for( const auto &file : dir_list[ii] )
+      std::cout << "    " << file << std::endl;
   }
   std::cout << "=========================================" << std::endl;
   std::cout << "=====  Neumann Boundary Conditions  =====" << std::endl;
-  for(int jj = 0; jj < VEC_T::get_size(neu_list); ++jj)
-      std::cout << "    " << neu_list[jj] << std::endl;
+  for( const auto &file : neu_list )
+    std::cout << "    " << file << std::endl;
   std::cout << "=========================================" << std::endl;
 
   // Record the problem setting into a HDF5 file: preprocessor_cmd.h5
@@ -143,7 +144,7 @@ int main( int argc, char * argv[] )
   ebc -> resetSurIEN_outwardnormal( IEN.get() ); // reset IEN for outward normal calculations
   
   // Start partition the mesh for each cpu_rank
-  auto mytimer = SYS_T::make_unique<SYS_T::Timer>();
+  SYS_T::Timer mytimer;
 
   std::vector<int> list_nlocalnode, list_nghostnode, list_ntotalnode, list_nbadnode;
   std::vector<double> list_ratio_g2l;
@@ -152,8 +153,8 @@ int main( int argc, char * argv[] )
 
   for(int proc_rank = 0; proc_rank < cpu_size; ++proc_rank)
   {
-    mytimer->Reset();
-    mytimer->Start();
+    mytimer.Reset();
+    mytimer.Start();
     
     auto part = SYS_T::make_unique<Part_FEM>( nElem, nFunc, nLocBas, global_part.get(), 
         mnindex.get(), IEN.get(), ctrlPts, proc_rank, cpu_size, elemType, 
@@ -161,8 +162,8 @@ int main( int argc, char * argv[] )
 
     part -> print_part_loadbalance_edgecut();
 
-    mytimer->Stop();
-    std::cout<<"-- proc "<<proc_rank<<" Time taken: "<<mytimer->get_sec()<<" sec. \n";
+    mytimer.Stop();
+    std::cout<<"-- proc "<<proc_rank<<" Time taken: "<<mytimer.get_sec()<<" sec. \n";
 
     // write the part hdf5 file
     part -> write( part_file );
