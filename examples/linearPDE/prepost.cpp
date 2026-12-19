@@ -28,21 +28,17 @@ int main( int argc, char * argv[] )
   // Define the partition file name
   const std::string part_file("./ppart/part");
 
-  int cpu_size = 1;
-  bool isDualGraph = true;
-  
   // Read the problem setting recorded in the .h5 file
-
-  HDF5_Reader * cmd_h5r = new HDF5_Reader( "preprocessor_cmd.h5" );
-
-  std::string geo_file = cmd_h5r -> read_string("/", "geo_file");
-  const std::string elemType_str  = cmd_h5r -> read_string("/","elemType");
-  const int dofNum     = cmd_h5r -> read_intScalar("/","dof_num");
-  const int dofMat     = cmd_h5r -> read_intScalar("/","dof_mat");
-  int in_ncommon       = cmd_h5r -> read_intScalar("/","in_ncommon");
+  std::string geo_file, elemType_str;
+  int dofNum, dofMat;
+  {
+    HDF5_Reader cmd_h5r("preprocessor_cmd.h5");
+    geo_file     = cmd_h5r.read_string("/", "geo_file");
+    elemType_str = cmd_h5r.read_string("/", "elemType");
+    dofNum       = cmd_h5r.read_intScalar("/", "dof_num");
+    dofMat       = cmd_h5r.read_intScalar("/", "dof_mat");
+  }
   const FEType elemType = FE_T::to_FEType(elemType_str);
-
-  delete cmd_h5r;
 
   // The user can specify the new mesh partition options from the yaml file
   const std::string yaml_file("prepost.yml");
@@ -51,9 +47,9 @@ int main( int argc, char * argv[] )
 
   YAML::Node paras = YAML::LoadFile( yaml_file );
 
-  cpu_size     = paras["cpu_size"].as<int>(); 
-  in_ncommon   = paras["in_ncommon"].as<int>();
-  isDualGraph  = paras["is_dualgraph"].as<bool>();
+  const int cpu_size     = paras["cpu_size"].as<int>();
+  const int in_ncommon   = paras["in_ncommon"].as<int>();
+  const bool isDualGraph = paras["is_dualgraph"].as<bool>();
 
   std::cout << "==== Command Line Arguments ====" << std::endl;
   std::cout << " -cpu_size: "   << cpu_size   << std::endl;
@@ -95,12 +91,12 @@ int main( int argc, char * argv[] )
 
   std::cout<<"=== Start Partition ... \n";
 
-  auto mytimer = SYS_T::make_unique<SYS_T::Timer>();
+  SYS_T::Timer mytimer;
 
   for(int proc_rank = 0; proc_rank < cpu_size; ++proc_rank)
   {
-    mytimer -> Reset();
-    mytimer -> Start();
+    mytimer.Reset();
+    mytimer.Start();
 
     auto part = SYS_T::make_unique<Part_FEM>( nElem, nFunc, nLocBas, 
         global_part.get(), mnindex.get(), IEN.get(),
@@ -108,8 +104,8 @@ int main( int argc, char * argv[] )
         Field_Property(0, dofNum, true, "linearPDE") );
 
     part -> write(part_file.c_str());
-    mytimer -> Stop();
-    std::cout << "-- proc " << proc_rank << " Time taken: " << mytimer -> get_sec() << " sec. \n";
+    mytimer.Stop();
+    std::cout << "-- proc " << proc_rank << " Time taken: " << mytimer.get_sec() << " sec. \n";
   }
 
   return EXIT_SUCCESS;
