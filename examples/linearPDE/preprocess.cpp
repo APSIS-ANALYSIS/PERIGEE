@@ -95,17 +95,16 @@ int main( int argc, char * argv[] )
   std::cout << "=========================================" << std::endl;
 
   // Record the problem setting into a HDF5 file: preprocessor_cmd.h5
-  HDF5_Writer * cmdh5w = new HDF5_Writer("preprocessor_cmd.h5");
-
-  cmdh5w->write_intScalar("cpu_size", cpu_size);
-  cmdh5w->write_intScalar("in_ncommon", in_ncommon);
-  cmdh5w->write_string("elemType", elemType_str);
-  cmdh5w->write_string("geo_file", geo_file);
-  cmdh5w->write_string("part_file", part_file);
-  cmdh5w->write_intScalar("dof_num", dofNum);
-  cmdh5w->write_intScalar("dof_mat", dofMat);
-
-  delete cmdh5w;
+  {
+    HDF5_Writer cmdh5w("preprocessor_cmd.h5");
+    cmdh5w.write_intScalar("cpu_size", cpu_size);
+    cmdh5w.write_intScalar("in_ncommon", in_ncommon);
+    cmdh5w.write_string("elemType", elemType_str);
+    cmdh5w.write_string("geo_file", geo_file);
+    cmdh5w.write_string("part_file", part_file);
+    cmdh5w.write_intScalar("dof_num", dofNum);
+    cmdh5w.write_intScalar("dof_mat", dofMat);
+  }
   
   // Read the volumetric mesh file from the vtu file: geo_file
   int nFunc, nElem;
